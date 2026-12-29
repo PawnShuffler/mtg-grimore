@@ -14,9 +14,6 @@
   <meta name="twitter:title" content="Grimoire — Magic: The Gathering Deck &amp; Collection Toolkit" />
   <meta name="twitter:description" content="Client-side MTG workbench for deck enrichment, collection management, land base building, upgrade tracking, and shuffle math." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='7' fill='%23171513'/%3E%3Ccircle cx='18' cy='18' r='11.5' fill='none' stroke='%23504A42' stroke-width='1.1'/%3E%3Ccircle cx='18' cy='6.5' r='3.6' fill='%23F4E3A3'/%3E%3Ccircle cx='28.9' cy='14.5' r='3.6' fill='%231677C2'/%3E%3Ccircle cx='24.8' cy='27.3' r='3.6' fill='%233A333E' stroke='%23C8C0B4' stroke-width='0.9'/%3E%3Ccircle cx='11.2' cy='27.3' r='3.6' fill='%23D63232'/%3E%3Ccircle cx='7.1' cy='14.5' r='3.6' fill='%23138A51'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
   <style>
     /* =========================================================================
        GRIMOIRE — ARCHIVAL WUBRG DESIGN SYSTEM (OKLCH + ALPHA BORDERS)
@@ -137,10 +134,10 @@
       --mtg-mountain-base: var(--r-bar);
       --mtg-mountain-bright: var(--r-accent);
 
-      /* Typography */
-      --font-head: "Newsreader", Georgia, "Times New Roman", serif;
-      --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --font-mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
+      /* Typography — Zero External CDN Requests (Local/System Archival Stack) */
+      --font-head: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+      --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "IBM Plex Mono", "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", ui-monospace, monospace;
 
       /* Spacing Scale (4px / 8px base) & Concentric Border Radii */
       --space-1: 4px;
@@ -3270,12 +3267,59 @@
       font-size: 0.74rem;
       color: var(--text-dim);
     }
-    .footer-inner a {
+    .footer-inner a,
+    .footer-link-btn {
       color: var(--text-secondary);
       text-decoration: underline;
       text-underline-offset: 2px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      height: auto;
+      font: inherit;
+      cursor: pointer;
     }
-    .footer-inner a:hover { color: var(--u-accent); }
+    .footer-inner a:hover,
+    .footer-link-btn:hover { color: var(--u-accent); }
+    .footer-legal-note {
+      width: 100%;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border-subtle);
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      line-height: 1.45;
+      color: var(--text-dim);
+      text-wrap: balance;
+    }
+    .legal-modal-body {
+      max-height: 62dvh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.1rem;
+      padding-right: 0.25rem;
+    }
+    .legal-section h4 {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+    .legal-section p {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      margin-bottom: 0;
+      line-height: 1.5;
+    }
+    .legal-section a {
+      color: var(--u-accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
 
     /* =========================================================================
        PHASE 2 & 3 — AUDIT STRIP, TOKENS, SAVED COLLECTION & UPGRADE QUEUE
@@ -5138,9 +5182,9 @@ Example:
         <div style="display:flex; gap:0.45rem; align-items:center; flex-wrap:wrap;">
           <button type="button" class="btn-secondary btn-sm" id="btn-wanted-dl-xlsx">Export .xlsx</button>
           <div class="pdf-split-btn">
-            <select id="wanted-pdf-mode" aria-label="PDF export mode" title="Shopping Sheet (1 per card with names) or Proxy Sheet (expanded copies, 63x88mm with cut marks)">
+            <select id="wanted-pdf-mode" aria-label="PDF export mode" title="Shopping Sheet (1 per card with names) or Playtest / Proxy Sheet (expanded copies, 63x88mm with cut marks — personal non-commercial playtesting only)">
               <option value="shopping">Shopping Sheet</option>
-              <option value="proxy">Proxy Sheet</option>
+              <option value="proxy">Playtest / Proxy Sheet</option>
             </select>
             <select id="wanted-paper" aria-label="PDF paper size">
               <option value="a4">A4</option>
@@ -6255,17 +6299,56 @@ Autocomplete for Cut Card pulls directly from this list, and clicking Apply Swap
   <div class="footer-inner">
     <span>
       <strong>Grimoire</strong> &middot; Client-side MTG toolkit &middot;
-      <a href="https://scryfall.com/docs/api/cards/collection" target="_blank" rel="noopener">Scryfall API</a>
+      <a href="https://scryfall.com/docs/api/cards/collection" target="_blank" rel="noopener noreferrer">Scryfall API</a>
       (75 cards/batch) &middot;
-      <a href="https://mtgjson.com" target="_blank" rel="noopener">MTGJSON</a>
+      <a href="https://mtgjson.com" target="_blank" rel="noopener noreferrer">MTGJSON</a> &middot;
+      <button type="button" class="footer-link-btn" id="btn-open-legal">Privacy &amp; Legal</button>
     </span>
     <span class="wubrg-dots-inline" title="White, Blue, Black, Red, Green" aria-hidden="true">
       <i class="dw"></i><i class="du"></i><i class="db"></i><i class="dr"></i><i class="dg"></i>
     </span>
+    <div class="footer-legal-note">
+      Grimoire is unofficial Fan Content permitted under the
+      <a href="https://company.wizards.com/en/legal/fancontentpolicy" target="_blank" rel="noopener noreferrer">Fan Content Policy</a>.
+      Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast.
+      <span style="white-space:nowrap;">&copy;Wizards of the Coast LLC.</span>
+    </div>
   </div>
 </footer>
   </div><!-- /.app-main -->
 </div><!-- /.app-shell -->
+
+<!-- PRIVACY, DATA & LEGAL NOTICE MODAL -->
+<div id="legal-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+  <div class="modal-card wide">
+    <h3 id="legal-modal-title">Privacy, Data &amp; Legal Notice</h3>
+    <div class="legal-modal-body">
+      <div class="legal-section">
+        <h4>1. No Cookies, No Tracking &amp; Local-First Storage</h4>
+        <p>Grimoire runs 100% in your browser with no backend server, no user accounts, no cookies, no analytics, and zero third-party CDN requests on page load. Preferences (theme, currency, Shuffle Lab config) are stored locally in <code>localStorage</code>, while cached card data, your Saved Local Collection, Upgrade Queue plans, and the precon index are stored locally in <code>IndexedDB</code>. You can clear cached data anytime using <strong>Clear Cache</strong> or your browser's site data settings.</p>
+      </div>
+      <div class="legal-section">
+        <h4>2. Hosting &amp; On-Demand External APIs</h4>
+        <p>When accessed online (such as via GitHub Pages), the hosting provider may log standard HTTP request metadata (including IP address) under its own privacy policy (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a>). Grimoire only contacts <a href="https://scryfall.com/docs/api" target="_blank" rel="noopener noreferrer">Scryfall</a> (card metadata, pricing, and card imagery) and <a href="https://mtgjson.com" target="_blank" rel="noopener noreferrer">MTGJSON</a> (official precon lists) directly from your browser when you trigger a lookup, search, or browse action.</p>
+      </div>
+      <div class="legal-section">
+        <h4>3. Wizards of the Coast Fan Content Policy</h4>
+        <p>Grimoire is unofficial Fan Content permitted under the <a href="https://company.wizards.com/en/legal/fancontentpolicy" target="_blank" rel="noopener noreferrer">Fan Content Policy</a>. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. &copy;Wizards of the Coast LLC.</p>
+      </div>
+      <div class="legal-section">
+        <h4>4. Playtest / Proxy Sheet Exports</h4>
+        <p>The <strong>Playtest / Proxy Sheet</strong> PDF export in Wanted List is provided strictly for personal, casual, non-commercial playtesting. Printed playtest sheets are not authentic Magic: The Gathering cards and must not be sold, traded, or used in sanctioned tournaments.</p>
+      </div>
+      <div class="legal-section">
+        <h4>5. Attribution &amp; Warranty Disclaimer</h4>
+        <p>Card data and prices are provided courtesy of Scryfall and MTGJSON; market prices are informational estimates only. Grimoire is free open-source software (MIT License), provided &ldquo;as is&rdquo; without warranty of any kind.</p>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn-primary btn-sm" id="btn-close-legal">Close</button>
+    </div>
+  </div>
+</div>
 
 <script>
 // --- SHARED CONSTANTS & UTILITIES ---
@@ -7574,6 +7657,8 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     const dlg = $('grimoire-dialog-modal');
     if (dlg && dlg.style.display === 'flex') { $('btn-grimoire-dialog-cancel')?.click(); return; }
+    const legalModal = $('legal-modal');
+    if (legalModal && legalModal.style.display === 'flex') { legalModal.style.display = 'none'; return; }
     const upgModal = $('upg-import-modal');
     if (upgModal && upgModal.style.display === 'flex') { upgModal.style.display = 'none'; return; }
     if ($('app-sidebar')?.classList.contains('open')) { setMobileSidebarOpen(false); return; }
@@ -7588,6 +7673,17 @@ document.addEventListener('keydown', e => {
 });
 $('upg-import-modal')?.addEventListener('click', e => {
   if (e.target.id === 'upg-import-modal') e.target.style.display = 'none';
+});
+$('btn-open-legal')?.addEventListener('click', () => {
+  const m = $('legal-modal');
+  if (m) { m.style.display = 'flex'; $('btn-close-legal')?.focus(); }
+});
+$('btn-close-legal')?.addEventListener('click', () => {
+  const m = $('legal-modal');
+  if (m) m.style.display = 'none';
+});
+$('legal-modal')?.addEventListener('click', e => {
+  if (e.target.id === 'legal-modal') e.target.style.display = 'none';
 });
 
 // --- TAB 1: ENRICH DECKLIST ---
